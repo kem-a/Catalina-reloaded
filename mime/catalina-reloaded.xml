@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MIME types missing from shared-mime-info, so the theme's icons can show for them. -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="text/x-vue">
+    <comment>Vue single-file component</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.vue"/>
+  </mime-type>
+  <mime-type type="text/x-gitignore">
+    <comment>Git ignore file</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern=".gitignore"/>
+  </mime-type>
+  <mime-type type="text/x-dotenv">
+    <comment>Environment variables file</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern=".env"/>
+    <glob pattern=".env.*"/>
+  </mime-type>
+</mime-info>

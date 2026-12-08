@@ -21,6 +21,10 @@ sudo ./install.sh --system
 The script copies the theme (preserving the `@2x` symlinks), strips repo/dev
 files, and refreshes the icon cache with `gtk-update-icon-cache`.
 
+It also installs `mime/catalina-reloaded.xml`, which defines MIME types that
+shared-mime-info lacks (`*.vue`, `.gitignore`, `.env`, `.env.*`), and runs
+`update-mime-database`. Without it those files show the plain text icon.
+
 Options:
 
 | Option | Description |
@@ -46,6 +50,11 @@ cp -r Catalina-reloaded ~/.local/share/icons/
 
 # System-wide
 sudo cp -r Catalina-reloaded /usr/share/icons/
+
+# Optional: MIME types for .vue, .gitignore and .env icons
+mkdir -p ~/.local/share/mime/packages
+cp Catalina-reloaded/mime/catalina-reloaded.xml ~/.local/share/mime/packages/
+update-mime-database ~/.local/share/mime
 ```
 
 ### Apply the theme
@@ -73,6 +82,8 @@ _Coming soon._
 Originally created by **adolfo (zayronxio)** - [github.com/zayronxio/Os-Catalina-icons](https://github.com/zayronxio/Os-Catalina-icons)
 
 Symbolic icons curtesy to **mi7i** author of [Dreams](https://codeberg.org/mi7i/dreams) icon set.
+
+Git logo by **Jason Long**, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) ([git-scm.com/community/logos](https://git-scm.com/community/logos)).
 
 Maintained and extended by **Arnis Kemlers** - [github.com/kem-a](https://github.com/kem-a)
 

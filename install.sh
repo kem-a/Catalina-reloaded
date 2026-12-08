@@ -49,20 +49,31 @@ run() {
 
 if [ "$SYSTEM" -eq 1 ]; then
     DEST_ROOT="/usr/share/icons"
+    MIME_ROOT="/usr/share/mime"
     if [ "$(id -u)" -ne 0 ]; then
         echo "System-wide action requires root. Re-run with sudo." >&2
         exit 1
     fi
 else
     DEST_ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/icons"
+    MIME_ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/mime"
 fi
 
 DEST_DIR="$DEST_ROOT/$THEME_NAME"
+MIME_FILE="$MIME_ROOT/packages/catalina-reloaded.xml"
 
 update_cache() {
     if command -v gtk-update-icon-cache >/dev/null 2>&1; then
         echo "Updating icon cache..."
         run gtk-update-icon-cache -f -t "$1" || true
+    fi
+}
+
+# Refresh the MIME database after adding/removing our extra MIME types.
+update_mime() {
+    if command -v update-mime-database >/dev/null 2>&1; then
+        echo "Updating MIME database..."
+        run update-mime-database "$MIME_ROOT" || true
     fi
 }
 
@@ -84,6 +95,11 @@ if [ "$UNINSTALL" -eq 1 ]; then
     else
         echo "$THEME_NAME is not installed at $DEST_DIR"
     fi
+    if [ -f "$MIME_FILE" ]; then
+        echo "Removing $MIME_FILE"
+        run rm -f "$MIME_FILE"
+        update_mime
+    fi
     exit 0
 fi
 
@@ -98,9 +114,15 @@ run cp -a "$SRC_DIR" "$DEST_DIR"
 run rm -rf "$DEST_DIR/.git" "$DEST_DIR/.github" "$DEST_DIR/.claude" \
        "$DEST_DIR/.vscode" "$DEST_DIR/.gitignore" \
        "$DEST_DIR/install.sh" "$DEST_DIR/README.md" \
-       "$DEST_DIR/icon-theme.cache"
+       "$DEST_DIR/icon-theme.cache" "$DEST_DIR/mime"
 
 update_cache "$DEST_DIR"
+
+# Register MIME types for .vue, .gitignore and .env, so their icons show.
+echo "Installing MIME types to $MIME_FILE"
+run mkdir -p "$MIME_ROOT/packages"
+run cp "$SRC_DIR/mime/catalina-reloaded.xml" "$MIME_FILE"
+update_mime
 
 if [ "$ENABLE" -eq 1 ]; then
     if [ "$SYSTEM" -eq 1 ]; then
